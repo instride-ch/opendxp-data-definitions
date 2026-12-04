@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace Instride\Bundle\OpenDxpDataDefinitionsBundle\DependencyInjection\Compiler;
 
+use Composer\InstalledVersions;
 use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
@@ -27,9 +28,7 @@ class RemoveEcommerceClassesPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void
     {
-        $bundles = $container->getParameter('kernel.bundles');
-
-        if (array_key_exists('EcommerceCoreBundle', $bundles)) {
+        if (InstalledVersions::isInstalled('open-dxp/ecommerce-bundle')) {
             return;
         }
 
